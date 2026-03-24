@@ -1,5 +1,7 @@
 ## From Coulomb Repulsion to Flocks of Starlings
 
+![Murmuration](docs/murmuration.gif)
+
 When studying I had a worksheet on modelling Coulomb repulsion in C++. I thought it would be interesting to adapt this in an attempt to model starling murmurations. This library, my first Rust project, is the result of a couple of days hacking with Claude. Claude is an invaluable learning aid and until I become more familiar with Rust, a key enabler. 
 
 ### Motivation
