@@ -1,0 +1,45 @@
+//! Simulation constants.
+
+/// Number of starlings in the simulation.
+pub const NUM_STARLINGS: usize = 1000;
+/// How far each starling can "see" (px).
+pub const PERCEPTION_RADIUS: f32 = 50.0;
+/// Spatial grid cell size — must be >= `PERCEPTION_RADIUS`.
+pub const CELL_SIZE: f32 = 100.0;
+
+// --- Flocking forces ---
+
+/// Separation strength — repulsion F ∝ 1/√r.
+pub const SEPARATION: f32 = 100.0;
+/// Softening to prevent singularity when starlings overlap.
+pub const SOFTENING: f32 = 0.00001;
+/// Cohesion strength — pull toward neighbour centroid.
+pub const COHESION: f32 = 20.0;
+/// Alignment strength — match neighbours' velocity.
+pub const ALIGNMENT_STR: f32 = 10.0;
+
+/// Target speed each starling regulates toward (px/s).
+pub const PREFERRED_SPEED: f32 = 200.0;
+/// How strongly starlings regulate toward preferred speed.
+pub const SPEED_DAMPING: f32 = 100.0;
+/// Maximum magnitude of the combined flocking force.
+pub const MAX_FORCE: f32 = 1000.0;
+/// Per-starling parameter variation — each starling jitters its own
+/// separation, cohesion, alignment, and speed by ±`JITTER`.
+pub const JITTER: f32 = 0.4;
+
+// --- Boundary ---
+
+/// Width of the soft boundary margin zone (px).
+pub const BOUNDARY_MARGIN: f32 = 500.00;
+/// Peak boundary repulsion force.
+pub const BOUNDARY_STRENGTH: f32 = 1000.0;
+/// Boundary ramp exponent: 1 = linear, 2 = quadratic, etc.
+pub const BOUNDARY_DECAY: f32 = 1.0;
+
+// --- Rendering / integration ---
+
+/// Draw radius for each starling (px).
+pub const STARLING_RADIUS: f32 = 2.0;
+/// Fixed timestep (~60 fps).
+pub const DT: f32 = 0.016;
