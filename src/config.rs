@@ -6,7 +6,7 @@ pub const NUM_STARLINGS: usize = 1000;
 /// Field studies of starlings suggest six or seven.
 pub const NUM_NEIGHBOURS: usize = 7;
 /// Spatial grid cell size (px). Affects speed only, not which neighbours are found.
-pub const CELL_SIZE: f32 = 50.0;
+pub const CELL_SIZE: f32 = 15.0;
 
 /// Half-width of the square the flock spawns in (px).
 pub const SPAWN_SPREAD: f32 = 200.0;

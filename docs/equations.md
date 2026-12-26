@@ -109,7 +109,7 @@ $$\mathbf{x}_i^{n+1} = \mathbf{x}_i^n + \mathbf{v}_i^{n+1} \, \Delta t$$
 | $N$ | `NUM_STARLINGS` | 1000 | Number of starlings |
 | — | `SPAWN_SPREAD` | 200.0 | Half-width of the initial flock (px) |
 | $k$ | `NUM_NEIGHBOURS` | 7 | Nearest neighbours each starling follows |
-| — | `CELL_SIZE` | 50.0 | Spatial grid cell size (px); affects speed only |
+| — | `CELL_SIZE` | 15.0 | Spatial grid cell size (px); affects speed only |
 | $\sigma_0$ | `SEPARATION` | 200.0 | Separation strength |
 | $\varepsilon$ | `SOFTENING` | 0.00001 | Softening to prevent $1/0$ |
 | $\gamma_0$ | `COHESION` | 20.0 | Cohesion strength |
