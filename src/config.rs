@@ -5,7 +5,7 @@ pub const NUM_STARLINGS: usize = 1000;
 /// How far each starling can "see" (px).
 pub const PERCEPTION_RADIUS: f32 = 50.0;
 /// Spatial grid cell size — must be >= `PERCEPTION_RADIUS`.
-pub const CELL_SIZE: f32 = 100.0;
+pub const CELL_SIZE: f32 = 50.0;
 
 /// Half-width of the square the flock spawns in (px).
 pub const SPAWN_SPREAD: f32 = 200.0;
