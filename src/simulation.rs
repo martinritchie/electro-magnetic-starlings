@@ -4,7 +4,9 @@ use macroquad::prelude::*;
 use rayon::prelude::*;
 
 use crate::boundary::{boundary_steer, clamp_to_screen};
-use crate::config::{CELL_SIZE, DT, NUM_NEIGHBOURS, SPAWN_SPREAD, SPEED_DAMPING};
+use crate::config::{
+    CELL_SIZE, DT, NUM_NEIGHBOURS, SPAWN_SPREAD, SPEED_DAMPING, VORTEX_INNER, VORTEX_OUTER,
+};
 use crate::flocking::compute_flocking_forces;
 use crate::grid::SpatialGrid;
 use crate::starling::Starling;
@@ -23,6 +25,22 @@ impl Simulation {
         let center = vec2(width * 0.5, height * 0.5);
         let starlings = (0..count)
             .map(|_| Starling::new_in_flock(center, SPAWN_SPREAD, center, width, height))
+            .collect();
+        return Simulation::from_starlings(starlings);
+    }
+
+    /// Spawn `count` starlings in a ring around the middle of a `width × height` screen,
+    /// all circling the same way.
+    pub fn new_vortex(count: usize, width: f32, height: f32) -> Simulation {
+        let center = vec2(width * 0.5, height * 0.5);
+        let (inner, outer) = (VORTEX_INNER * height, VORTEX_OUTER * height);
+        let starlings = (0..count)
+            .map(|_| {
+                let outward = Vec2::from_angle(rand::gen_range(0.0, std::f32::consts::TAU));
+                // Square root of a uniform squared radius spreads starlings evenly over the ring
+                let radius = rand::gen_range(inner * inner, outer * outer).sqrt();
+                Starling::new(center + outward * radius, outward.perp())
+            })
             .collect();
         return Simulation::from_starlings(starlings);
     }

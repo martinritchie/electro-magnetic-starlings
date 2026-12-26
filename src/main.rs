@@ -18,7 +18,7 @@ fn window_conf() -> Conf {
 
 #[macroquad::main(window_conf)]
 async fn main() {
-    let mut simulation = Simulation::new(NUM_STARLINGS, screen_width(), screen_height());
+    let mut simulation = Simulation::new_vortex(NUM_STARLINGS, screen_width(), screen_height());
     let mut recorder = Recorder::default();
 
     loop {

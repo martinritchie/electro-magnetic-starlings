@@ -26,10 +26,16 @@ impl Starling {
             (center.x + rand::gen_range(-spread, spread)).clamp(0.0, width),
             (center.y + rand::gen_range(-spread, spread)).clamp(0.0, height),
         );
-        let speed = jitter(PREFERRED_SPEED) * 0.5;
         let to_center = screen_center - pos;
-        let inward_angle = to_center.y.atan2(to_center.x) + rand::gen_range(-0.3, 0.3);
-        let vel = vec2(inward_angle.cos(), inward_angle.sin()) * speed;
+        return Starling::new(pos, to_center);
+    }
+
+    /// Create a starling at `pos` flying roughly along `direction`,
+    /// with per-bird noise in its heading, speed, and behaviour.
+    pub fn new(pos: Vec2, direction: Vec2) -> Starling {
+        let speed = jitter(PREFERRED_SPEED) * 0.5;
+        let angle = direction.y.atan2(direction.x) + rand::gen_range(-0.3, 0.3);
+        let vel = vec2(angle.cos(), angle.sin()) * speed;
 
         return Starling {
             pos,

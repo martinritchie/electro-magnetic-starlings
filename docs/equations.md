@@ -107,7 +107,8 @@ $$\mathbf{x}_i^{n+1} = \mathbf{x}_i^n + \mathbf{v}_i^{n+1} \, \Delta t$$
 | Symbol | Config name | Default | Description |
 |--------|-------------|---------|-------------|
 | $N$ | `NUM_STARLINGS` | 1000 | Number of starlings |
-| — | `SPAWN_SPREAD` | 200.0 | Half-width of the initial flock (px) |
+| — | `SPAWN_SPREAD` | 200.0 | Half-width of the cluster start (px) |
+| — | `VORTEX_INNER`, `VORTEX_OUTER` | 0.15, 0.25 | Radii of the vortex start (fraction of screen height) |
 | $k$ | `NUM_NEIGHBOURS` | 7 | Nearest neighbours each starling follows |
 | — | `CELL_SIZE` | 15.0 | Spatial grid cell size (px); affects speed only |
 | $\sigma_0$ | `SEPARATION` | 200.0 | Separation strength |
@@ -118,7 +119,7 @@ $$\mathbf{x}_i^{n+1} = \mathbf{x}_i^n + \mathbf{v}_i^{n+1} \, \Delta t$$
 | $\lambda$ | `SPEED_DAMPING` | 100.0 | Speed regulation strength |
 | $F_{\max}$ | `MAX_FORCE` | 1000.0 | Flocking force clamp |
 | $J$ | `JITTER` | 0.4 | Per-starling parameter variation |
-| $M$ | `BOUNDARY_MARGIN` | 500.0 | Edge margin (px) |
+| $M$ | `BOUNDARY_MARGIN` | 300.0 | Edge margin (px) |
 | $B$ | `BOUNDARY_STRENGTH` | 1000.0 | Boundary force magnitude |
 | $\beta$ | `BOUNDARY_DECAY` | 1.0 | Boundary ramp exponent |
 | — | `STARLING_RADIUS` | 2.0 | Draw radius per starling (px) |

@@ -10,6 +10,9 @@ pub const CELL_SIZE: f32 = 15.0;
 
 /// Half-width of the square the flock spawns in (px).
 pub const SPAWN_SPREAD: f32 = 200.0;
+/// Inner and outer radius of the vortex start, as fractions of the screen height.
+pub const VORTEX_INNER: f32 = 0.15;
+pub const VORTEX_OUTER: f32 = 0.25;
 
 // --- Flocking forces ---
 
@@ -35,7 +38,7 @@ pub const JITTER: f32 = 0.4;
 // --- Boundary ---
 
 /// Width of the soft boundary margin zone (px).
-pub const BOUNDARY_MARGIN: f32 = 500.00;
+pub const BOUNDARY_MARGIN: f32 = 300.0;
 /// Peak boundary repulsion force.
 pub const BOUNDARY_STRENGTH: f32 = 1000.0;
 /// Boundary ramp exponent: 1 = linear, 2 = quadratic, etc.
