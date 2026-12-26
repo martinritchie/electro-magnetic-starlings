@@ -31,11 +31,15 @@ fn reference_step(flock: &[Starling], i: usize) -> (Vec2, Vec2) {
     let me = &flock[i];
     let (mut separation, mut vel_sum, mut pos_sum) = (Vec2::ZERO, Vec2::ZERO, Vec2::ZERO);
     let mut n = 0.0;
-    for (j, other) in flock.iter().enumerate() {
+    let mut others: Vec<&Starling> = flock.iter().enumerate()
+        .filter(|(j, _)| *j != i)
+        .map(|(_, other)| other)
+        .collect();
+    others.sort_by(|a, b| {
+        me.pos.distance_squared(a.pos).total_cmp(&me.pos.distance_squared(b.pos))
+    });
+    for other in others.into_iter().take(NUM_NEIGHBOURS) {
         let d = me.pos - other.pos;
-        if j == i || d.length_squared() >= PERCEPTION_RADIUS * PERCEPTION_RADIUS {
-            continue;
-        }
         let softened = (d.length_squared() + SOFTENING * SOFTENING).powf(0.25);
         separation += me.separation * d / d.length().max(0.001) / softened;
         vel_sum += other.vel;

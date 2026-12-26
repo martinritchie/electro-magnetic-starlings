@@ -46,7 +46,7 @@ cargo bench -- 2000 5000     # choose your own flock sizes
 | `starling.rs` | The `Starling` struct and initial flock spawning |
 | `flocking.rs` | Separation, alignment, and cohesion forces |
 | `boundary.rs` | Soft edge repulsion + hard clamp |
-| `grid.rs` | Spatial hash grid for O(n) neighbour lookups |
+| `grid.rs` | Spatial hash grid for nearest-neighbour lookups |
 | `rendering.rs` | Velocity-to-colour mapping |
 | `simulation.rs` | The `Simulation` struct: neighbours → forces → integrate |
 | `recording.rs` | Video capture via `ffmpeg` |

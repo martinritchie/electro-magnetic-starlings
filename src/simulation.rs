@@ -3,7 +3,7 @@
 use macroquad::prelude::*;
 
 use crate::boundary::{boundary_steer, clamp_to_screen};
-use crate::config::{CELL_SIZE, DT, PERCEPTION_RADIUS, SPAWN_SPREAD, SPEED_DAMPING};
+use crate::config::{CELL_SIZE, DT, NUM_NEIGHBOURS, SPAWN_SPREAD, SPEED_DAMPING};
 use crate::flocking::compute_flocking_forces;
 use crate::grid::SpatialGrid;
 use crate::starling::Starling;
@@ -11,7 +11,7 @@ use crate::starling::Starling;
 /// A flock of starlings, advanced one fixed timestep at a time.
 pub struct Simulation {
     starlings: Vec<Starling>,
-    /// `neighbours[i]` holds the indices of the starlings that `i` can see.
+    /// `neighbours[i]` holds the indices of the starlings that `i` follows.
     neighbours: Vec<Vec<usize>>,
 }
 
@@ -46,7 +46,7 @@ impl Simulation {
         self.integrate(&flocking_forces, width, height);
     }
 
-    /// Rebuild the grid and find every starling's neighbours within [`PERCEPTION_RADIUS`].
+    /// Rebuild the grid and find every starling's [`NUM_NEIGHBOURS`] nearest neighbours.
     fn find_neighbours(&mut self, width: f32, height: f32) {
         let positions: Vec<Vec2> = self.starlings.iter().map(|s| s.pos).collect();
 
@@ -55,7 +55,7 @@ impl Simulation {
             grid.insert(i, *pos);
         }
         for (i, pos) in positions.iter().enumerate() {
-            self.neighbours[i] = grid.find_within_radius(i, *pos, &positions, PERCEPTION_RADIUS);
+            self.neighbours[i] = grid.find_nearest(i, *pos, &positions, NUM_NEIGHBOURS);
         }
     }
 

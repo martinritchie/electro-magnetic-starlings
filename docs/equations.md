@@ -16,11 +16,13 @@ where $J$ is the jitter fraction and $U(a,b)$ is uniform on $[a, b]$.
 
 ## Neighbourhood
 
-Starling $i$ interacts with the set of neighbours within a fixed perception radius $R$:
+Starling $i$ interacts with its $k$ nearest neighbours, however far away they are:
 
-$$\mathcal{N}_i = \left\{ j \neq i \;\middle|\; \|\mathbf{x}_j - \mathbf{x}_i\| \leq R \right\}$$
+$$\mathcal{N}_i = \text{the } k \text{ starlings } j \neq i \text{ with the smallest } \|\mathbf{x}_j - \mathbf{x}_i\|$$
 
-Computed via a spatial hash grid with cell size $\geq R$ for $O(n)$ expected time.
+This is a *topological* neighbourhood: field studies of starlings suggest that each bird tracks its nearest six or seven neighbours, rather than everything within a fixed distance.
+
+Computed via a spatial hash grid, searched in rings outward from starling $i$ until no unsearched cell could hold a closer neighbour.
 
 ---
 
@@ -106,9 +108,9 @@ $$\mathbf{x}_i^{n+1} = \mathbf{x}_i^n + \mathbf{v}_i^{n+1} \, \Delta t$$
 |--------|-------------|---------|-------------|
 | $N$ | `NUM_STARLINGS` | 1000 | Number of starlings |
 | — | `SPAWN_SPREAD` | 200.0 | Half-width of the initial flock (px) |
-| $R$ | `PERCEPTION_RADIUS` | 50.0 | Neighbour search radius (px) |
-| — | `CELL_SIZE` | 50.0 | Spatial grid cell size (must be $\geq R$) |
-| $\sigma_0$ | `SEPARATION` | 100.0 | Separation strength |
+| $k$ | `NUM_NEIGHBOURS` | 7 | Nearest neighbours each starling follows |
+| — | `CELL_SIZE` | 50.0 | Spatial grid cell size (px); affects speed only |
+| $\sigma_0$ | `SEPARATION` | 200.0 | Separation strength |
 | $\varepsilon$ | `SOFTENING` | 0.00001 | Softening to prevent $1/0$ |
 | $\gamma_0$ | `COHESION` | 20.0 | Cohesion strength |
 | $\alpha_0$ | `ALIGNMENT_STR` | 10.0 | Alignment strength |

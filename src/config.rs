@@ -2,9 +2,10 @@
 
 /// Number of starlings in the simulation.
 pub const NUM_STARLINGS: usize = 1000;
-/// How far each starling can "see" (px).
-pub const PERCEPTION_RADIUS: f32 = 50.0;
-/// Spatial grid cell size — must be >= `PERCEPTION_RADIUS`.
+/// How many of its nearest neighbours each starling follows, however far away they are.
+/// Field studies of starlings suggest six or seven.
+pub const NUM_NEIGHBOURS: usize = 7;
+/// Spatial grid cell size (px). Affects speed only, not which neighbours are found.
 pub const CELL_SIZE: f32 = 50.0;
 
 /// Half-width of the square the flock spawns in (px).
@@ -13,7 +14,7 @@ pub const SPAWN_SPREAD: f32 = 200.0;
 // --- Flocking forces ---
 
 /// Separation strength — repulsion F ∝ 1/√r.
-pub const SEPARATION: f32 = 100.0;
+pub const SEPARATION: f32 = 200.0;
 /// Softening to prevent singularity when starlings overlap.
 pub const SOFTENING: f32 = 0.00001;
 /// Cohesion strength — pull toward neighbour centroid.

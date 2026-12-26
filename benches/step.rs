@@ -6,7 +6,7 @@ use std::time::Instant;
 
 use macroquad::math::vec2;
 use macroquad::rand::{gen_range, srand};
-use rust_boids::config::{PERCEPTION_RADIUS, SPAWN_SPREAD};
+use rust_boids::config::SPAWN_SPREAD;
 use rust_boids::simulation::Simulation;
 use rust_boids::starling::Starling;
 
@@ -28,7 +28,7 @@ fn main() {
     println!("{WIDTH}x{HEIGHT}");
     println!(
         "{:>10} {:>12} {:>12} {:>12} {:>8} {:>12}",
-        "starlings", "median ms", "min ms", "max ms", "steps", "neighbours"
+        "starlings", "median ms", "min ms", "max ms", "steps", "within 50px"
     );
     for count in counts {
         bench(count);
@@ -79,14 +79,14 @@ fn bench(count: usize) {
         times[0],
         times[times.len() - 1],
         times.len(),
-        mean_neighbours(&simulation),
+        mean_within_50px(&simulation),
     );
 }
 
-/// Average number of starlings within perception radius: the main driver of step cost.
-fn mean_neighbours(simulation: &Simulation) -> f64 {
+/// Average number of other starlings within 50px: how crowded the flock is.
+fn mean_within_50px(simulation: &Simulation) -> f64 {
     let flock = simulation.starlings();
-    let r_sq = PERCEPTION_RADIUS * PERCEPTION_RADIUS;
+    let r_sq = 50.0 * 50.0;
     // Sampled, since checking every pair is slow for large flocks.
     let sample = flock.iter().step_by((flock.len() / 1000).max(1));
     let (mut total, mut sampled) = (0, 0);
