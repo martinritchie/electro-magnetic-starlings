@@ -1,7 +1,7 @@
 //! Simulation constants.
 
 /// Number of starlings in the simulation.
-pub const NUM_STARLINGS: usize = 1000;
+pub const NUM_STARLINGS: usize = 100_000;
 /// How many of its nearest neighbours each starling follows, however far away they are.
 /// Field studies of starlings suggest six or seven.
 pub const NUM_NEIGHBOURS: usize = 7;

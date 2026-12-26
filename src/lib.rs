@@ -8,7 +8,7 @@
 //! - [`grid`] — spatial hash grid for neighbour lookups
 //! - [`flocking`] — separation, alignment, and cohesion forces
 //! - [`boundary`] — soft edge boundaries
-//! - [`rendering`] — colour mapping
+//! - [`rendering`] — draws the flock on the GPU
 //! - [`recording`] — video capture via ffmpeg
 
 pub mod boundary;

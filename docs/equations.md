@@ -106,7 +106,7 @@ $$\mathbf{x}_i^{n+1} = \mathbf{x}_i^n + \mathbf{v}_i^{n+1} \, \Delta t$$
 
 | Symbol | Config name | Default | Description |
 |--------|-------------|---------|-------------|
-| $N$ | `NUM_STARLINGS` | 1000 | Number of starlings |
+| $N$ | `NUM_STARLINGS` | 100,000 | Number of starlings |
 | — | `SPAWN_SPREAD` | 200.0 | Half-width of the cluster start (px) |
 | — | `VORTEX_INNER`, `VORTEX_OUTER` | 0.15, 0.25 | Radii of the vortex start (fraction of screen height) |
 | $k$ | `NUM_NEIGHBOURS` | 7 | Nearest neighbours each starling follows |

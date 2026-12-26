@@ -2,9 +2,9 @@
 
 use macroquad::prelude::*;
 
-use rust_boids::config::{NUM_STARLINGS, STARLING_RADIUS};
+use rust_boids::config::NUM_STARLINGS;
 use rust_boids::recording::Recorder;
-use rust_boids::rendering::direction_to_color;
+use rust_boids::rendering::FlockRenderer;
 use rust_boids::simulation::Simulation;
 
 fn window_conf() -> Conf {
@@ -19,6 +19,7 @@ fn window_conf() -> Conf {
 #[macroquad::main(window_conf)]
 async fn main() {
     let mut simulation = Simulation::new_vortex(NUM_STARLINGS, screen_width(), screen_height());
+    let mut renderer = FlockRenderer::new(NUM_STARLINGS);
     let mut recorder = Recorder::default();
 
     loop {
@@ -29,7 +30,7 @@ async fn main() {
         }
 
         simulation.step(screen_width(), screen_height());
-        draw(&simulation, recorder.is_recording());
+        draw(&simulation, &mut renderer, recorder.is_recording());
 
         if is_key_pressed(KeyCode::R) {
             recorder.toggle();
@@ -41,11 +42,9 @@ async fn main() {
 }
 
 /// Draw the flock and the status line.
-fn draw(simulation: &Simulation, recording: bool) {
+fn draw(simulation: &Simulation, renderer: &mut FlockRenderer, recording: bool) {
     clear_background(Color::new(0.05, 0.05, 0.1, 1.0));
-    for s in simulation.starlings() {
-        draw_circle(s.pos.x, s.pos.y, STARLING_RADIUS, direction_to_color(s.vel));
-    }
+    renderer.draw(simulation.starlings());
 
     let status = format!(
         "Starlings: {}  FPS: {}{}",

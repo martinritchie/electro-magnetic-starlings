@@ -26,7 +26,7 @@ The balance of these three forces — repulsion pushing apart, alignment synchro
 cargo run --release
 ```
 
-Press **R** to start/stop recording to `boids.mp4` (requires `ffmpeg` on PATH). The simulation runs fullscreen at ~60 fps with 1,000 starlings.
+Press **R** to start/stop recording to `boids.mp4` (requires `ffmpeg` on PATH). The simulation runs fullscreen with 100,000 starlings, set by `NUM_STARLINGS` in `config.rs`.
 
 ### Testing and benchmarking
 
@@ -47,7 +47,7 @@ cargo bench -- 2000 5000     # choose your own flock sizes
 | `flocking.rs` | Separation, alignment, and cohesion forces |
 | `boundary.rs` | Soft edge repulsion + hard clamp |
 | `grid.rs` | Spatial hash grid for nearest-neighbour lookups |
-| `rendering.rs` | Velocity-to-colour mapping |
+| `rendering.rs` | Draws the flock on the GPU in one draw call |
 | `simulation.rs` | The `Simulation` struct: neighbours → forces → integrate |
 | `recording.rs` | Video capture via `ffmpeg` |
 | `main.rs` | Window, input, and drawing |
