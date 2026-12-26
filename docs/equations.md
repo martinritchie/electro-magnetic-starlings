@@ -111,6 +111,7 @@ $$\mathbf{x}_i^{n+1} = \mathbf{x}_i^n + \mathbf{v}_i^{n+1} \, \Delta t$$
 | — | `VORTEX_INNER`, `VORTEX_OUTER` | 0.15, 0.25 | Radii of the vortex start (fraction of screen height) |
 | $k$ | `NUM_NEIGHBOURS` | 7 | Nearest neighbours each starling follows |
 | — | `STARLINGS_PER_CELL` | 1.0 | Average starlings per grid cell, which sets the cell size; affects speed only |
+| — | `SORT_INTERVAL` | 20 | Steps between sorting starlings by position in memory; affects speed only |
 | $\sigma_0$ | `SEPARATION` | 200.0 | Separation strength |
 | $\varepsilon$ | `SOFTENING` | 0.00001 | Softening to prevent $1/0$ |
 | $\gamma_0$ | `COHESION` | 20.0 | Cohesion strength |

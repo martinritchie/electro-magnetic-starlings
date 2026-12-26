@@ -8,6 +8,8 @@ pub const NUM_NEIGHBOURS: usize = 7;
 /// Average number of starlings per grid cell; the cell size is chosen to match.
 /// Affects speed only, not which neighbours are found.
 pub const STARLINGS_PER_CELL: f32 = 1.0;
+/// Steps between re-sorting the flock by position, which keeps memory access fast.
+pub const SORT_INTERVAL: usize = 20;
 
 /// Half-width of the square the flock spawns in (px).
 pub const SPAWN_SPREAD: f32 = 200.0;

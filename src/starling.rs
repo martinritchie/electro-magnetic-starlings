@@ -9,6 +9,7 @@ fn jitter(base: f32) -> f32 {
 }
 
 /// A single starling with its own jittered behavioural parameters.
+#[derive(Clone, Copy)]
 pub struct Starling {
     pub pos: Vec2,
     pub vel: Vec2,

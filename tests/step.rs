@@ -4,6 +4,8 @@
 //! Only single steps are compared, within a tolerance. Optimisations may reorder
 //! floating-point sums, and the flock is chaotic, so long runs diverge regardless.
 
+use std::collections::HashMap;
+
 use macroquad::prelude::*;
 use rust_boids::config::*;
 use rust_boids::simulation::Simulation;
@@ -15,6 +17,11 @@ const COUNT: usize = 500;
 /// Allowed velocity error (px/s); typical speeds are around 100.
 const VEL_TOLERANCE: f32 = 0.02;
 const POS_TOLERANCE: f32 = 0.001;
+
+/// Identifies a starling by its random behaviour parameters, which never change.
+fn key(s: &Starling) -> [u32; 4] {
+    [s.separation, s.cohesion, s.alignment, s.preferred_speed].map(f32::to_bits)
+}
 
 fn edge_force(x: f32, size: f32) -> f32 {
     if x <= BOUNDARY_MARGIN {
@@ -78,9 +85,15 @@ fn step_matches_brute_force_reference() {
         let expected: Vec<(Vec2, Vec2)> = (0..COUNT)
             .map(|i| reference_step(simulation.starlings(), i))
             .collect();
+        let keys: Vec<_> = simulation.starlings().iter().map(key).collect();
         simulation.step(WIDTH, HEIGHT);
 
-        for (i, (s, (pos, vel))) in simulation.starlings().iter().zip(expected).enumerate() {
+        // A step can reorder the flock, so match starlings up by their personality.
+        let after: HashMap<_, _> = simulation.starlings().iter().map(|s| (key(s), s)).collect();
+        assert_eq!(after.len(), COUNT, "personalities must be unique");
+
+        for (i, (key, (pos, vel))) in keys.iter().zip(expected).enumerate() {
+            let s = after[key];
             assert!(
                 s.vel.distance(vel) < VEL_TOLERANCE,
                 "step {step}, starling {i}: velocity {} but expected {vel}", s.vel

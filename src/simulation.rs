@@ -5,7 +5,8 @@ use rayon::prelude::*;
 
 use crate::boundary::{boundary_steer, clamp_to_screen};
 use crate::config::{
-    DT, NUM_NEIGHBOURS, SPAWN_SPREAD, SPEED_DAMPING, STARLINGS_PER_CELL, VORTEX_INNER, VORTEX_OUTER,
+    DT, NUM_NEIGHBOURS, SORT_INTERVAL, SPAWN_SPREAD, SPEED_DAMPING, STARLINGS_PER_CELL,
+    VORTEX_INNER, VORTEX_OUTER,
 };
 use crate::flocking::compute_flocking_forces;
 use crate::grid::SpatialGrid;
@@ -16,6 +17,7 @@ pub struct Simulation {
     starlings: Vec<Starling>,
     /// `neighbours[i]` holds the indices of the starlings that `i` follows.
     neighbours: Vec<Vec<usize>>,
+    steps: usize,
 }
 
 impl Simulation {
@@ -48,10 +50,10 @@ impl Simulation {
     /// Start from an existing set of starlings.
     pub fn from_starlings(starlings: Vec<Starling>) -> Simulation {
         let neighbours = vec![Vec::new(); starlings.len()];
-        return Simulation { starlings, neighbours };
+        return Simulation { starlings, neighbours, steps: 0 };
     }
 
-    /// The current state of every starling.
+    /// The current state of every starling. Their order changes as the simulation runs.
     pub fn starlings(&self) -> &[Starling] {
         return &self.starlings;
     }
@@ -60,9 +62,24 @@ impl Simulation {
     ///
     /// All flocking forces are computed before any starling moves.
     pub fn step(&mut self, width: f32, height: f32) {
+        if self.steps % SORT_INTERVAL == 0 {
+            self.sort_by_position(width, height);
+        }
+        self.steps += 1;
+
         self.find_neighbours(width, height);
         let flocking_forces = compute_flocking_forces(&self.starlings, &self.neighbours);
         self.integrate(&flocking_forces, width, height);
+    }
+
+    /// Reorder the flock by grid cell, so starlings that are close on screen are close in memory.
+    ///
+    /// Neighbour searches then mostly read data that is already in the CPU cache.
+    fn sort_by_position(&mut self, width: f32, height: f32) {
+        let cell_size = cell_size(self.starlings.len(), width, height);
+        self.starlings.par_sort_by_key(|s| {
+            ((s.pos.y / cell_size) as u32, (s.pos.x / cell_size) as u32)
+        });
     }
 
     /// Rebuild the grid and find every starling's [`NUM_NEIGHBOURS`] nearest neighbours.
