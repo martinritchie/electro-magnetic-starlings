@@ -5,8 +5,9 @@ pub const NUM_STARLINGS: usize = 1000;
 /// How many of its nearest neighbours each starling follows, however far away they are.
 /// Field studies of starlings suggest six or seven.
 pub const NUM_NEIGHBOURS: usize = 7;
-/// Spatial grid cell size (px). Affects speed only, not which neighbours are found.
-pub const CELL_SIZE: f32 = 15.0;
+/// Average number of starlings per grid cell; the cell size is chosen to match.
+/// Affects speed only, not which neighbours are found.
+pub const STARLINGS_PER_CELL: f32 = 1.0;
 
 /// Half-width of the square the flock spawns in (px).
 pub const SPAWN_SPREAD: f32 = 200.0;

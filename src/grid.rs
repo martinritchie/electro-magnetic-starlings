@@ -1,6 +1,6 @@
 //! Spatial hash grid for fast nearest-neighbour lookups.
 //!
-//! Divides the screen into cells of size `CELL_SIZE`. Each cell stores
+//! Divides the screen into square cells. Each cell stores
 //! the indices of the starlings it contains. To find the nearest neighbours,
 //! cells are searched in square rings, working outward from the query position
 //! until no unsearched cell could hold anything closer.

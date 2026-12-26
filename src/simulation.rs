@@ -5,7 +5,7 @@ use rayon::prelude::*;
 
 use crate::boundary::{boundary_steer, clamp_to_screen};
 use crate::config::{
-    CELL_SIZE, DT, NUM_NEIGHBOURS, SPAWN_SPREAD, SPEED_DAMPING, VORTEX_INNER, VORTEX_OUTER,
+    DT, NUM_NEIGHBOURS, SPAWN_SPREAD, SPEED_DAMPING, STARLINGS_PER_CELL, VORTEX_INNER, VORTEX_OUTER,
 };
 use crate::flocking::compute_flocking_forces;
 use crate::grid::SpatialGrid;
@@ -69,7 +69,7 @@ impl Simulation {
     fn find_neighbours(&mut self, width: f32, height: f32) {
         let positions: Vec<Vec2> = self.starlings.iter().map(|s| s.pos).collect();
 
-        let mut grid = SpatialGrid::new(width, height, CELL_SIZE);
+        let mut grid = SpatialGrid::new(width, height, cell_size(positions.len(), width, height));
         for (i, pos) in positions.iter().enumerate() {
             grid.insert(i, *pos);
         }
@@ -89,6 +89,16 @@ impl Simulation {
             clamp_to_screen(starling, width, height);
         }
     }
+}
+
+/// Grid cell size (px) that averages [`STARLINGS_PER_CELL`] over the screen.
+///
+/// Crowded screens get smaller cells, so each neighbour search checks a similar
+/// number of starlings however many there are.
+fn cell_size(count: usize, width: f32, height: f32) -> f32 {
+    let area_per_starling = width * height / count.max(1) as f32;
+    // At least 1px, so a zero-sized window can't give zero-sized cells
+    return (STARLINGS_PER_CELL * area_per_starling).sqrt().max(1.0);
 }
 
 /// Speed regulation: a force that steers toward the starling's preferred speed.
