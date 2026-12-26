@@ -105,6 +105,7 @@ $$\mathbf{x}_i^{n+1} = \mathbf{x}_i^n + \mathbf{v}_i^{n+1} \, \Delta t$$
 | Symbol | Config name | Default | Description |
 |--------|-------------|---------|-------------|
 | $N$ | `NUM_STARLINGS` | 1000 | Number of starlings |
+| — | `SPAWN_SPREAD` | 200.0 | Half-width of the initial flock (px) |
 | $R$ | `PERCEPTION_RADIUS` | 50.0 | Neighbour search radius (px) |
 | — | `CELL_SIZE` | 100.0 | Spatial grid cell size (must be $\geq R$) |
 | $\sigma_0$ | `SEPARATION` | 100.0 | Separation strength |

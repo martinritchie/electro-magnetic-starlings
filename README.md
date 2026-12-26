@@ -28,6 +28,16 @@ cargo run --release
 
 Press **R** to start/stop recording to `boids.mp4` (requires `ffmpeg` on PATH). The simulation runs fullscreen at ~60 fps with 1,000 starlings.
 
+### Testing and benchmarking
+
+Neither needs a window:
+
+```bash
+cargo test
+cargo bench                  # 1,000, 10,000 and 50,000 starlings
+cargo bench -- 2000 5000     # choose your own flock sizes
+```
+
 ### Project structure
 
 | File | Purpose |
@@ -38,6 +48,8 @@ Press **R** to start/stop recording to `boids.mp4` (requires `ffmpeg` on PATH). 
 | `boundary.rs` | Soft edge repulsion + hard clamp |
 | `grid.rs` | Spatial hash grid for O(n) neighbour lookups |
 | `rendering.rs` | Velocity-to-colour mapping |
-| `main.rs` | Game loop: forces → integrate → draw |
+| `simulation.rs` | The `Simulation` struct: neighbours → forces → integrate |
+| `recording.rs` | Video capture via `ffmpeg` |
+| `main.rs` | Window, input, and drawing |
 
 See [docs/equations.md](docs/equations.md) for the full equations of motion.

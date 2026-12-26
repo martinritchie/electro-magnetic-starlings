@@ -1,0 +1,83 @@
+//! The flock and its per-frame update: neighbours → forces → integrate.
+
+use macroquad::prelude::*;
+
+use crate::boundary::{boundary_steer, clamp_to_screen};
+use crate::config::{CELL_SIZE, DT, PERCEPTION_RADIUS, SPAWN_SPREAD, SPEED_DAMPING};
+use crate::flocking::compute_flocking_forces;
+use crate::grid::SpatialGrid;
+use crate::starling::Starling;
+
+/// A flock of starlings, advanced one fixed timestep at a time.
+pub struct Simulation {
+    starlings: Vec<Starling>,
+    /// `neighbours[i]` holds the indices of the starlings that `i` can see.
+    neighbours: Vec<Vec<usize>>,
+}
+
+impl Simulation {
+    /// Spawn `count` starlings as a cluster in the middle of a `width × height` screen,
+    /// with velocities pointing inward.
+    pub fn new(count: usize, width: f32, height: f32) -> Simulation {
+        let center = vec2(width * 0.5, height * 0.5);
+        let starlings = (0..count)
+            .map(|_| Starling::new_in_flock(center, SPAWN_SPREAD, center, width, height))
+            .collect();
+        return Simulation::from_starlings(starlings);
+    }
+
+    /// Start from an existing set of starlings.
+    pub fn from_starlings(starlings: Vec<Starling>) -> Simulation {
+        let neighbours = vec![Vec::new(); starlings.len()];
+        return Simulation { starlings, neighbours };
+    }
+
+    /// The current state of every starling.
+    pub fn starlings(&self) -> &[Starling] {
+        return &self.starlings;
+    }
+
+    /// Advance by one timestep [`DT`] within a `width × height` screen.
+    ///
+    /// All flocking forces are computed before any starling moves.
+    pub fn step(&mut self, width: f32, height: f32) {
+        self.find_neighbours(width, height);
+        let flocking_forces = compute_flocking_forces(&self.starlings, &self.neighbours);
+        self.integrate(&flocking_forces, width, height);
+    }
+
+    /// Rebuild the grid and find every starling's neighbours within [`PERCEPTION_RADIUS`].
+    fn find_neighbours(&mut self, width: f32, height: f32) {
+        let positions: Vec<Vec2> = self.starlings.iter().map(|s| s.pos).collect();
+
+        let mut grid = SpatialGrid::new(width, height, CELL_SIZE);
+        for (i, pos) in positions.iter().enumerate() {
+            grid.insert(i, *pos);
+        }
+        for (i, pos) in positions.iter().enumerate() {
+            self.neighbours[i] = grid.find_within_radius(i, *pos, &positions, PERCEPTION_RADIUS);
+        }
+    }
+
+    /// Add boundary and speed forces to the flocking forces, then update velocity and position.
+    fn integrate(&mut self, flocking_forces: &[Vec2], width: f32, height: f32) {
+        for (starling, flocking) in self.starlings.iter_mut().zip(flocking_forces) {
+            let boundary = boundary_steer(starling, width, height);
+            let total_force = *flocking + boundary + speed_force(starling);
+
+            starling.vel += total_force * DT;
+            starling.pos += starling.vel * DT;
+            clamp_to_screen(starling, width, height);
+        }
+    }
+}
+
+/// Speed regulation: a force that steers toward the starling's preferred speed.
+fn speed_force(starling: &Starling) -> Vec2 {
+    let speed = starling.vel.length();
+    if speed > 0.001 {
+        starling.vel / speed * (starling.preferred_speed - speed) * SPEED_DAMPING
+    } else {
+        Vec2::ZERO
+    }
+}

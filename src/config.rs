@@ -7,6 +7,9 @@ pub const PERCEPTION_RADIUS: f32 = 50.0;
 /// Spatial grid cell size — must be >= `PERCEPTION_RADIUS`.
 pub const CELL_SIZE: f32 = 100.0;
 
+/// Half-width of the square the flock spawns in (px).
+pub const SPAWN_SPREAD: f32 = 200.0;
+
 // --- Flocking forces ---
 
 /// Separation strength — repulsion F ∝ 1/√r.
