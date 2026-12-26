@@ -1,6 +1,7 @@
 //! The flock and its per-frame update: neighbours → forces → integrate.
 
 use macroquad::prelude::*;
+use rayon::prelude::*;
 
 use crate::boundary::{boundary_steer, clamp_to_screen};
 use crate::config::{CELL_SIZE, DT, NUM_NEIGHBOURS, SPAWN_SPREAD, SPEED_DAMPING};
@@ -54,9 +55,9 @@ impl Simulation {
         for (i, pos) in positions.iter().enumerate() {
             grid.insert(i, *pos);
         }
-        for (i, pos) in positions.iter().enumerate() {
-            self.neighbours[i] = grid.find_nearest(i, *pos, &positions, NUM_NEIGHBOURS);
-        }
+        self.neighbours.par_iter_mut().enumerate().for_each(|(i, neighbours)| {
+            *neighbours = grid.find_nearest(i, positions[i], &positions, NUM_NEIGHBOURS);
+        });
     }
 
     /// Add boundary and speed forces to the flocking forces, then update velocity and position.
